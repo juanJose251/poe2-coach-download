@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PoE2 Coach</title>
+<meta name="description" content="A free Windows companion for Path of Exile 2. Paste your build guide and it tells you the next passive point, gem and upgrade.">
+<meta property="og:title" content="PoE2 Coach">
+<meta property="og:description" content="Paste your build guide. It tells you the next passive point, gem and upgrade.">
+<meta property="og:image" content="https://juanjose251.github.io/poe2-coach-download/img/now_en.webp">
+<link rel="icon" href="favicon.ico">
+<style>
+@font-face{font-family:Marcellus;src:url(letras/Marcellus-Regular.ttf);font-display:swap}
+@font-face{font-family:"Source Sans 3";src:url(letras/SourceSans3-Regular.ttf);font-weight:400;font-display:swap}
+@font-face{font-family:"Source Sans 3";src:url(letras/SourceSans3-Bold.ttf);font-weight:700;font-display:swap}
+:root{--carbon:#120e10;--panel:#1a1517;--marfil:#f5e5c4;--texto:#f2e9dc;--ceniza:#b5a499;--ocre:#d4a559;--filo:#3a2e2a;--rubi:#9e2528;--rubi2:#b82e32}
+*{box-sizing:border-box}
+body{margin:0;background:var(--carbon);color:var(--texto);font:400 1.125rem/1.6 "Source Sans 3",system-ui,sans-serif}
+h1,h2{font-family:Marcellus,Georgia,serif;font-weight:400;color:var(--marfil);text-wrap:balance;margin:0}
+h1{font-size:clamp(2.3rem,4.6vw,3.7rem);line-height:1.1}
+h2{font-size:1.9rem;line-height:1.2;margin-bottom:1.1rem}
+p{margin:0 0 1rem;max-width:62ch}
+a{color:var(--ocre);text-underline-offset:.2em}
+:focus-visible{outline:3px solid var(--ocre);outline-offset:3px}
+.ancho{max-width:1140px;margin:0 auto;padding:0 24px}
+.barra{display:flex;align-items:center;justify-content:space-between;padding-block:20px}
+.marca{display:flex;align-items:center;gap:12px;font:400 1.25rem Marcellus,serif;color:var(--marfil)}
+.marca img{width:36px;height:36px}
+.lengua{background:none;border:1px solid var(--filo);color:var(--texto);font:inherit;font-size:1rem;padding:8px 14px;min-height:44px;cursor:pointer}
+.lengua:hover{border-color:var(--ocre)}
+.portada{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,560px);gap:64px;padding-block:32px 88px;align-items:start}
+.dicho{padding-top:40px}
+.dicho>p{font-size:1.25rem;color:var(--ceniza);margin:24px 0 32px}
+.bajar{display:inline-block;background:var(--rubi);border:1px solid var(--ocre);color:#fff;text-decoration:none;font-weight:700;font-size:1.2rem;padding:16px 28px}
+.bajar:hover{background:var(--rubi2)}
+.dicho .datos{font-size:1rem;margin:16px 0 0}
+.muestra{margin:0;position:relative}
+.vidrio{position:relative;border:1px solid var(--filo)}
+.vidrio img{display:block;width:100%;height:auto}
+.vidrio button{position:absolute;left:1.9%;width:11.2%;background:none;border:0;padding:0;cursor:pointer}
+.vidrio button:hover{box-shadow:inset 0 0 0 1px var(--ocre)}
+.muestra figcaption{padding-top:16px;min-height:6.2em}
+.muestra strong{display:block;font:400 1.35rem Marcellus,serif;color:var(--marfil)}
+.pista{color:var(--ceniza);font-size:1rem}
+section{border-top:1px solid var(--filo);padding-block:64px}
+.pasos{margin:0;padding:0;list-style:none;counter-reset:n;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}
+.pasos li{counter-increment:n}
+.pasos li::before{content:counter(n);font:400 2.4rem/1 Marcellus,serif;color:var(--ocre);display:block;margin-bottom:12px}
+.pasos b{display:block;color:var(--marfil)}
+dl{margin:0 0 24px;display:grid;grid-template-columns:minmax(150px,220px) minmax(0,1fr);gap:0 32px}
+dt,dd{margin:0;padding:14px 0;border-bottom:1px solid var(--filo)}
+dt{font-weight:700;color:var(--marfil)}
+.dos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:64px}
+ul{margin:0;padding-left:1.1em}li{margin-bottom:.5em}
+footer{border-top:1px solid var(--filo);padding-block:32px 64px;color:var(--ceniza);font-size:1rem}
+footer p{max-width:80ch}
+@media(max-width:900px){.portada{grid-template-columns:minmax(0,1fr);gap:40px;padding-bottom:56px}.dicho{padding-top:8px}.pasos,.dos{grid-template-columns:minmax(0,1fr);gap:32px}section{padding-block:48px}}
+@media(max-width:520px){dl{grid-template-columns:minmax(0,1fr)}dt{border:0;padding-bottom:0}dd{padding-top:2px}.ancho{padding:0 18px}}
+</style>
+</head>
+<body>
+<header class="ancho barra">
+  <div class="marca"><img src="img/icono.png" alt="">PoE2 Coach</div>
+  <button class="lengua" id="lengua" type="button" lang="es">Español</button>
+</header>
+<main>
+<div class="ancho portada">
+  <div class="dicho">
+    <h1 data-t="h1">Follow your Path of Exile&nbsp;2 build one step at a time</h1>
+    <p data-t="sub">Paste the link of your guide. PoE2 Coach tells you which passive point, gem and piece of gear comes next for your character.</p>
+    <a class="bajar" href="https://github.com/juanJose251/poe2-coach-download/releases/latest/download/PoE2-Coach-Setup.exe" data-t="bajar">Download for Windows</a>
+    <p class="datos"><span data-t="datos">Free. Windows 10 or 11, 64-bit. 26 MB.</span> <span id="ver"></span></p>
+  </div>
+  <figure class="muestra">
+    <div class="vidrio" id="vidrio"><img id="foto" src="img/now_en.webp" width="616" height="739" alt=""></div>
+    <figcaption aria-live="polite"><strong id="tit"></strong><span id="que"></span> <span class="pista" data-t="pista">Click the tabs in the picture to look around.</span></figcaption>
+  </figure>
+</div>
+<section><div class="ancho">
+  <h2 data-t="h2a">Getting started</h2>
+  <ol class="pasos">
+    <li><b data-t="p1t">Paste your guide</b><span data-t="p1">Links from Mobalytics and PoE Vault, Path of Building 2 codes and .build files.</span></li>
+    <li><b data-t="p2t">Open the game</b><span data-t="p2">Use English and Windowed Fullscreen. The app finds your character and level in the game's log.</span></li>
+    <li><b data-t="p3t">Press I and G once</b><span data-t="p3">Your inventory shows it what you wear; your skills panel shows it your gems and supports.</span></li>
+  </ol>
+</div></section>
+<section><div class="ancho">
+  <h2 data-t="h2b">What it reads, and when</h2>
+  <dl>
+    <dt data-t="r1t">The game's log file</dt><dd data-t="r1">While the app is open: your level, zone, deaths and the passive points you allocate.</dd>
+    <dt data-t="r2t">Your screen</dt><dd data-t="r2">One picture when you press the key for your inventory, skills or character panel. It is read on your PC and not kept.</dd>
+    <dt data-t="r3t">Uncut gems on the ground</dt><dd data-t="r3">When you use your skill keys, at most once every 4 seconds. You can turn this off in Settings.</dd>
+    <dt data-t="r4t">Your clipboard</dt><dd data-t="r4">When you copy an item, a guide link or a screenshot of the game.</dd>
+    <dt data-t="r5t">The internet</dt><dd data-t="r5">Your guide's page, item pictures, prices from poe.ninja and the official trade site, and new versions of the app.</dd>
+  </dl>
+  <p data-t="nunca">It never reads the game's memory and never plays for you. The only key it presses is Ctrl+C, once, when you ask for a price.</p>
+</div></section>
+<section><div class="ancho dos">
+  <div>
+    <h2 data-t="h2c">Windows may warn you</h2>
+    <p data-t="w1">The installer isn't signed, because signing costs money every year. If Windows shows a blue screen, choose “More info” and then “Run anyway”.</p>
+    <p data-t="w2">Download it only from this page. Each version's SHA-256 is in its notes, so you can check your file.</p>
+  </div>
+  <div>
+    <h2 data-t="h2d">Updates</h2>
+    <p data-t="u1">The app checks for a new version when it opens and tells you. You decide when to install it, and your characters and settings stay.</p>
+    <p><a href="https://github.com/juanJose251/poe2-coach-download/releases" data-t="u2">See all versions</a></p>
+  </div>
+</div></section>
+</main>
+<footer class="ancho">
+  <p>This product isn't affiliated with or endorsed by Grinding Gear Games in any way.</p>
+  <p data-t="pie">Path of Exile 2 and its images belong to Grinding Gear Games. Item data from RePoE and poe2db, prices from poe.ninja. Found a problem? <a href="https://github.com/juanJose251/poe2-coach-download/issues">Report it here</a>.</p>
+</footer>
+<script>
+const ES={h1:"Sigue tu build de Path of Exile&nbsp;2 paso a paso",sub:"Pega el link de tu guía. PoE2 Coach te dice qué punto del árbol, qué gema y qué pieza sigue para tu personaje.",bajar:"Descargar para Windows",datos:"Gratis. Windows 10 u 11 de 64 bits. 26 MB.",pista:"Pulsa las pestañas de la imagen para verlas.",
+h2a:"Para empezar",p1t:"Pega tu guía",p1:"Links de Mobalytics y PoE Vault, códigos de Path of Building 2 y archivos .build.",p2t:"Abre el juego",p2:"En inglés y en Windowed Fullscreen. La app encuentra tu personaje y tu nivel en el log del juego.",p3t:"Presiona I y G una vez",p3:"Con el inventario ve lo que llevas puesto; con tus habilidades, tus gemas y sus soportes.",
+h2b:"Qué lee y cuándo",r1t:"El log del juego",r1:"Mientras la app está abierta: tu nivel, la zona, tus muertes y los puntos que pones en el árbol.",r2t:"Tu pantalla",r2:"Una sola imagen cuando presionas la tecla del inventario, de las habilidades o del personaje. Se lee en tu PC y no se guarda.",r3t:"Uncut en el suelo",r3:"Cuando usas tus teclas de habilidades, como mucho una vez cada 4 segundos. Se apaga en Ajustes.",r4t:"Lo que copias",r4:"Cuando copias un objeto, el link de una guía o una captura del juego.",r5t:"Internet",r5:"La página de tu guía, las imágenes de los objetos, los precios de poe.ninja y del market oficial, y las versiones nuevas de la app.",nunca:"Nunca lee la memoria del juego ni juega por ti. La única tecla que presiona es Ctrl+C, una vez, cuando pides un precio.",
+h2c:"Windows puede avisarte",w1:"El instalador no está firmado, porque la firma se paga cada año. Si Windows muestra una pantalla azul, elige «Más información» y luego «Ejecutar de todas formas».",w2:"Descárgalo solo desde esta página. El SHA-256 de cada versión está en sus notas, para que compruebes tu archivo.",h2d:"Actualizaciones",u1:"La app busca una versión nueva al abrirse y te avisa. Tú decides cuándo instalarla, y tus personajes y ajustes se conservan.",u2:"Ver todas las versiones",
+pie:'Path of Exile 2 y sus imágenes son de Grinding Gear Games. Datos de objetos de RePoE y poe2db, precios de poe.ninja. ¿Encontraste un problema? <a href="https://github.com/juanJose251/poe2-coach-download/issues">Repórtalo aquí</a>.'};
+const TABS=[["now","Now","What to do in your zone, and where your next point goes.","Ahora","Qué hacer en tu zona y dónde va tu próximo punto."],["tree","Tree","The order of your points, and the wrong ones to refund.","Árbol","El orden de tus puntos y los que conviene quitar."],["gems","Gems","What to use each Uncut Gem on, and which support comes next.","Gemas","En qué usar cada Uncut y qué soporte sigue."],["gear","Gear","What you wear, what to replace first and your resistances.","Equipo","Lo que llevas, qué cambiar primero y tus resistencias."],["craft","Crafting","How to make an item, step by step, and whether buying is cheaper.","Crafteo","Cómo hacer una pieza paso a paso y si sale mejor comprarla."],["todo","To do","Permanent campaign rewards you left behind.","Pendientes","Los premios permanentes de la campaña que dejaste atrás."]];
+const $=q=>document.querySelector(q),EN={};document.querySelectorAll("[data-t]").forEach(e=>EN[e.dataset.t]=e.innerHTML);
+let es=(localStorage.getItem("lengua")||navigator.language||"en").startsWith("es"),cual=0;
+const bs=TABS.map((t,i)=>{const b=document.createElement("button");b.type="button";b.style.top=11.5+i*8.78+"%";b.style.height="8.7%";b.onclick=()=>{cual=i;ver()};$("#vidrio").append(b);return b});
+function ver(){const t=TABS[cual],l=es?"es":"en";$("#foto").src=`img/${t[0]}_${l}.webp`;$("#foto").alt=`PoE2 Coach: ${t[es?3:1]}`;$("#tit").textContent=t[es?3:1];$("#que").textContent=t[es?4:2];bs.forEach((b,i)=>{b.setAttribute("aria-label",TABS[i][es?3:1]);b.setAttribute("aria-pressed",i==cual)})}
+function lengua(){document.documentElement.lang=es?"es":"en";document.querySelectorAll("[data-t]").forEach(e=>e.innerHTML=(es?ES:EN)[e.dataset.t]);const b=$("#lengua");b.textContent=es?"English":"Español";b.lang=es?"en":"es";ver()}
+$("#lengua").onclick=()=>{es=!es;localStorage.setItem("lengua",es?"es":"en");lengua()};lengua();
+fetch("https://api.github.com/repos/juanJose251/poe2-coach-download/releases/latest").then(r=>r.ok?r.json():0).then(d=>{if(d&&/^v[\d.]+$/.test(d.tag_name))$("#ver").textContent=d.tag_name.replace("v",es?"Versión ":"Version ")+"."}).catch(()=>{});
+</script>
+</body>
+</html>
